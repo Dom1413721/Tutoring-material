@@ -1,0 +1,89 @@
+\documentclass{article}	
+\usepackage[margin=0.5in]{geometry}
+\usepackage{parskip}
+\usepackage{placeins}
+
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\usepackage{csvsimple}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{subfigure}
+
+
+\usepackage{soul}
+
+
+\begin{document}
+
+
+\title{$\Rightarrow, \Leftarrow, \Leftrightarrow$}
+\date{}
+\author{
+  Lee, Dominic\\
+  \texttt{tutoring@dnlee.com}
+}
+
+\maketitle
+
+\section{Choose which implies which}
+
+In the following, choose out of $A \Rightarrow B$, $A \Leftarrow B$, $A \Leftrightarrow B$ or none of those 3:
+
+1) $A$: $xy=0$. $B$: $x=0$ or $y=0$\\
+
+2) $A$: $n$ is even. $B$: $n^2$ is even\\
+
+3) $A$: $n$ is divisible by 4. $B$: $n^2$ is divisible by 4\\
+
+4) $A$: $n^2=9$. $B$: $\sqrt{n^2}=3$\\
+
+5) $A$: $x < 1$. $B$: $x^2 < x$\\
+
+6) $A$: $x<y$. $B$: $x^2 < y^2$\\ 
+
+7) $A$: $x^2 - 8x + 15 < 0$. $B$: $x<3$ or $x<5$\\
+
+8) $A$: $C \Rightarrow D$ and $D \Rightarrow E$. $B$: $C \Rightarrow E$\\
+
+9) For this question you are given that $C \Rightarrow D$.\\
+$A$: $C$ is false. $B$: $D$ is false\\
+
+10) $A$: $\sin^{-1}(\sin(x)) = x$. $B$: $\cos^{-1}(\cos(x)) = x$\\
+
+(Bonus, i.e. shouldn't be relevant until university level) $A$: 0=1. $B$: $n^2$ is even
+
+\section{Find the mistake}
+
+What's going on here?:\\
+\\
+Let $x \neq 0$ and $x^2+x+1=0$. Taking $x^2$ to the other side we get that $x+1 = -x^2$. Call this equation $(*)$.\\
+\\
+Now let's try and solve for $x$:\\
+\\
+(Note $x \neq 0$ so line (2) is ok, and line (3) comes from substituting in (*) for $x+1$.)
+
+\begin{align}
+x^2+x+1 &= 0\\
+x+1+\frac{1}{x}&=0\\
+-x^2+ \frac{1}{x}&=0\\
+x^2 &= \frac{1}{x}\\
+x^3 &= 1\\
+x &= 1\\
+1^2+1+1&=0\\
+3 &= 0
+\end{align}
+
+
+
+
+
+
+
+
+
+
+\end{document}

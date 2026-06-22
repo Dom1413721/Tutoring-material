@@ -1,0 +1,150 @@
+\documentclass{article}	
+\usepackage[margin=0.5in]{geometry}
+\usepackage{parskip}
+\usepackage{placeins}
+
+\usepackage{listings}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{ stmaryrd }
+
+\usepackage{csvsimple}
+\usepackage{graphicx}
+\usepackage{subfigure}
+
+
+\usepackage{soul}
+\usepackage{xcolor}
+
+\usepackage{tikz}
+\def\contra{\tikz[baseline, x=0.22em, y=0.22em, line width=0.032em]\draw (0,2.83)--(2.83,0) (0.71,3.54)--(3.54,0.71) (0,0.71)--(2.83,3.54) (0.71,0)--(3.54,2.83);}
+
+\def\ints{\mathbb{Z}}
+
+\usepackage{blindtext}
+\usepackage{enumitem}
+\usepackage{xcolor}
+
+\begin{document}
+
+
+\title{Solving Recurrnece relations}
+\author{
+  Lee, Dominic\\
+  \texttt{tutoring@dnlee.com}
+}
+\maketitle
+\date{}
+
+\section{Introduction}
+A recurrence relation  (r.r.) is an algorithm used to define a sequence $x_0, x_1, x_2, \dots$, where each term $x_n$ is given as a function of some previous terms, along with some intial conditions. They pop up quite a lot as parts of questions, and generally aren't too hard to solve, so I think the usefulness per difficulty makes them absolutely worth learning. This doc contains quite a lot for completeness, it's maybe worth reading all of it, but you don't have to remember the fiddly edge cases. I think the important things to remember are which methods are used to solve which type of r.r., especially for the simple cases, so if one comes up you can solve it easily/quickly.
+
+\subsection{Definitions}
+The general r.r we will consider is of the form. $x_n = a_{1,n}x_{n-1}+a_{2,n}x_{n-2}+\dots+a_{k,n}x_{n-k}+b_n$.\\
+The r.r. has $\bold{constant}$ $\bold{terms}$ if $a_{i,n}$ and $b_n$ are the same for every $n$, i.e. they're constants so we can write\\
+$x_n = a_{1}x_{n-1}+a_{2}x_{n-2}+\dots+a_{k}x_{n-k}+b$. Most r.r.s will have constant terms, or at least constant $a_i$s.\\
+The $\bold{order}$ of the r.r. is $k$.\\
+The r.r. is $\bold{homogenous}$ if $b=0$\\
+
+
+
+\section{Constant terms, Homogenous, Order 1}
+The simplest case is of the form $ x_{n} = ax_{n-1}$,  where we can clearly see that the answer is: $x_n = {x_0}a^n$. (Can use induction to make this rigorous)
+
+\section{Constant terms, Non-Homogenous, Order 1}
+
+
+Now consider a r.r. of the form $x_{n}=ax_{n-1}+b$. If $a=1$, then we can clearly see (induction) that $x_n=nb+x_0$. So assume $ a \neq 1$. We'll also assume $a \neq 0$ since otherwise it wouldn't be a r.r. We'll go through 2 ways to solve it, both of which come in useful later.
+
+\subsection{Method 1: Summing} \label{Method 1: Summing}
+
+We can solve this directly as follows:
+
+\begin{align}
+x_n &= b+ax_{n-1}\\
+&=b+a(b+ax_{n-2})\\
+&=b+ab+a^2x_{n-2}\\
+&= b + ab + a^2(b+ax_{n-3})\\
+&= b + ab + a^2b+ a^3x_{n-3}\\
+&= \dots\\
+&= b + ab + a^2b+ a^3b+\dots+a^nx_0\\
+&= b\sum_{i=0}^{n-1} a^i + a^n x_0\\
+&= b\frac{a^{n-1}-1}{a-1} + a^n x_0\\
+&= a^n(\frac{b}{a(a-1)} + x_0) -\frac{b}{a-1}\\
+&= a^n(\frac{b}{a(a-1)} + x_0) +\frac{b}{1-a}\\
+\end{align}
+
+\subsection{Method 2: Auxilliary Equation} \label{Method 2: Auxilliary Equation}
+
+In a similar way to DEs, we can create the auxilliary equation, then add a particular solution. In this case the AE is just $\lambda - a = 0$, so the root is $\lambda = a$. So we know part of the solution is $Aa^n$. The particular solution will be a constant $x_*$ such that $ax_*+b = x_*$. So $x_* = \frac{b}{1-a}$. So the solution is $x_n = Aa^n + \frac{b}{1-a}$. Using the initial conditions we can write $A$ in terms of $x_0$, and get $A = \frac{b}{a(a-1)} + x_0$, which agrees with method 1.
+
+\section{Constant terms, Non-Homogenous, Order $k > 1$}
+
+Now consider a r.r. of the form $x_n = a_1x_{n-1}+a_2x_{n-2}+\dots+a_kx_{n-k}+b$. Here we can only use method 2 (AE).\\
+\\
+We get the AE: $\lambda^n = a_1\lambda^{n-1} + a_2\lambda^{n-2} + \dots + a_k\lambda^{n-k}$. Note that this is for the homogenous case.\\
+\\
+We divide through by $\lambda^{n-k}$ to get  $\lambda^k - a_1\lambda^{k-1} - a_2\lambda^{k-2} - \dots + a_k = 0$.\\
+\\
+Call the roots of this equation $\lambda_1, \lambda_2, \dots, \lambda_k$. If they are all distinct then the general solution is $x_n = c_1\lambda^n + c_2\lambda_2^n + \dots + c_k\lambda_k^n$ for some constants $c_1, \dots, c_k$ which are found from the $k$ initial conditions.\\
+\\
+If a root, say $\lambda_1$, is repeated $i$ times, then similar to DEs this would correspond to $c_1\lambda_1^n + c_2n\lambda_1^n+\dots+c_in^i\lambda_1^n$ terms.\\
+\\
+If there are imaginary roots, they come in conjugate pairs, e.g. $\lambda_1 = \alpha+\beta i, \lambda_2 = \alpha - \beta i$. You can leave it as imaginary in the equation for $x_n$. It's possible get a real expression for the terms, but it's very complex and I doubt it would come up.\\
+ (\text{https://en.wikipedia.org/wiki/Linear\_recurrence\_with\_constant\_coefficients\#Converting\_complex\_solution\_to\_trigonometric\_form} if you're interested)
+\\
+\\
+So now we have the general solution, we need to find the particular solution. Similarly to Method 2, we set $x_* = a_1x_* + a_2x_* + \dots + a_kx_* + b$. So $x_* = \frac{b}{1-a_1-\dots-a_k}$\\
+\\
+If $a_1+\dots+a_k=1$, then $x_*$ doesn't exist. I doubt it will come up but in this case the way to solve it is to equate expressions for $b$: $b = x_n-a_1x_{n-1} - \dots - a_kx_{n-k}$ and $b = x_{n-1} - a_1x_{n-2} - \dots - x_{n-k-1}$ to get a homogenous r.r. of order $k+1$.\\
+\\
+Call the roots of the AE $\lambda_1, \dots, \lambda_m$, and let $d_j$ be the number of times that $\lambda_j$ is repeated as a root.\\
+\\
+Then the general solution is $$x_n =  \frac{b}{1-a_1-\dots-a_k} + \sum_{i=1}^m \sum_{j=0}^{d_j-1} c_{i,j}n^j \lambda_i^n$$ for some constants $c_{i,j}$. These can be found from the initial conditions.
+
+\section{Non constant terms, Non Homogenous, Order 1}
+
+Now lets consider the case where $x_n = ax_{n-1} + b_n$. Note here that $b_n$ depends on $n$ and is no longer constant. In this case we have to use method 1 (Summing).\\
+
+\begin{align}
+x_n &= b_n+ax_{n-1}\\
+&=b_n+a(b_{n-1}+ax_{n-2})\\
+&=b_n+ab_{n-1}+a^2x_{n-2}\\
+&= b_n + ab_{n-1} + a^2(b_{n-2}+ax_{n-3})\\
+&= b_n + ab_{n-1} + a^2b_{n-2}+ a^3x_{n-3}\\
+&= \dots\\
+&= b_n + ab_{n-1} + a^2b_{n-2}+ a^3b_{n-3}+\dots+a^nx_0\\
+&= \sum_{i=0}^{n-1} b_ia^i + a^n x_0\\
+\end{align}
+
+Sometimes this can be simplified, but also sometimes this is the simplest form you can put it in (e.g. STEP 3 2025, Q8i)
+
+\section{Conclusion/Misc Thoughts}
+This is a very general and complete overview of r.r.s. Don't be put off by the complex edge cases. I highly doubt they would give you cases where e.g. $a_1+\dots+a_k=1$ so there's no particular solution, or ones where there are imaginary roots to the AE.  I think these cases are difficult to remember and unlikely to come up, so maybe not worth learning. I also think usually e.g. $x_0$ and the other constants are chosen to give nice ish values.\\
+\\
+I think the main points to remember are:
+If it's order 1, you can sum it. If it's a higher order, you have to use the AE. If it looks in a form that you can't solve, you probably need to use a substitution, see exercises.
+
+\begin{description}[font=$\bullet$~\normalfont\scshape\color{red!50!black}]
+\item [Order 1] If it's order 1, you can always use the sum method.
+\item [Order >1] if it's a higher order, use the AE and PS similar to DEs
+\item [Substitution] If you can't figure out how to solve it, or it's not in a nice form, a substition can be useful, as a simple example if $b$ is constant, then $y_n = x_n - x_{n-1}$ creates a homogenous r.r. for $y_n$, which you can then use to solve for $x_n$
+\end{description}
+
+There is a connection with DEs, I think if you consider a specific recurrence relation with some $h$ in the constant terms and take the limit as $h \to 0$, you get the definition for a derivative so that's why it becomes a DE. I can't remember the exact explanation and I don't think it's particularly important, but you can easily google it if you're interested.\\
+\\
+We've always written the r.r.s like $x_n = \dots$, but it can sometimes look like $x_{n+k} = \dots$, these are equivalent.
+
+\section{Exercises}
+1) Find the $n^{th}$ Fibonacci number in terms of $n$\\
+2) Let $x_1=1$, $x_{n+1} = \frac{x_n}{1+x_n}$. Find $x_n$ explicitly.\\
+3)  In the r.r. $x_n = a_nx_{n-1}+b_n$ find $x_n$ in terms of the $a_i$ and $b_i$ (Hint: Use a useful substitution $y_n$) \\
+
+
+
+
+
+
+
+\end{document}
